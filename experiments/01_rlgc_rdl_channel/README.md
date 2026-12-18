@@ -15,9 +15,11 @@ The codebase separates the reusable physics engine from the experiment notebook:
   * `RLGCParams`: Dataclass encapsulating per-unit-length resistance $R'\ (\Omega/\text{mm})$, inductance $L'\ (\text{nH/mm})$, capacitance $C'\ (\text{pF/mm})$, dielectric loss tangent $\tan\delta$, and DC substrate leakage conductance $G'_{\text{dc}}$.
   * `compute_rlgc_properties`: Converts inputs to SI units, computes frequency-dependent shunt conductance $G'(\omega) = \omega C'\tan\delta + G'_{\text{dc}}$, and evaluates characteristic impedance, propagation constant, and the RC-to-LC crossover frequency:
 
-    ```math
-    Z_c(\omega) = \sqrt{\frac{R' + j\omega L'}{G' + j\omega C'}}, \qquad \gamma(\omega) = \sqrt{(R' + j\omega L')(G' + j\omega C')} = \alpha(\omega) + j\beta(\omega), \qquad f_{\text{cross}} = \frac{R'}{2\pi L'}
-    ```
+
+$$
+Z_c(\omega) = \sqrt{\frac{R' + j\omega L'}{G' + j\omega C'}}, \qquad \gamma(\omega) = \sqrt{(R' + j\omega L')(G' + j\omega C')} = \alpha(\omega) + j\beta(\omega), \qquad f_{\text{cross}} = \frac{R'}{2\pi L'}
+$$
+
 
   * `build_rlgc_network`: Instantiates a 2-port network via `scikit-rf`'s `DefinedGammaZ0(z0_port=50.0, z0=zc, gamma=gamma)`. Locking the port reference impedance to $50\ \Omega$ (emulating standard VNA ports) while keeping the line's native $Z_c(\omega)$ accurately captures port mismatch reflections ($S_{11}$) for non-50 $\Omega$ interconnects.
 * **Experiment Workflow (`01_rlgc_rdl_channel.ipynb`)**
@@ -54,16 +56,20 @@ The codebase separates the reusable physics engine from the experiment notebook:
 * For Model C, two asymptotic approximations of $\gamma = \sqrt{(R' + j\omega L')(G' + j\omega C')}$ (with $G' = \omega C'\tan\delta \ll \omega C'$) explain the curve quantitatively:
   * **Low-Frequency RC Regime** ($f \ll 2.87\ \text{GHz}$, neglecting $j\omega L'$ and $G'$):
 
-    ```math
-    \gamma \approx \sqrt{R' \cdot j\omega C'} = \frac{1 + j}{\sqrt{2}}\sqrt{\omega R' C'} \implies \alpha(\omega) \approx \sqrt{\frac{\omega R' C'}{2}} \propto \sqrt{f}
-    ```
+
+$$
+\gamma \approx \sqrt{R' \cdot j\omega C'} = \frac{1 + j}{\sqrt{2}}\sqrt{\omega R' C'} \implies \alpha(\omega) \approx \sqrt{\frac{\omega R' C'}{2}} \propto \sqrt{f}
+$$
+
 
     The infinite initial slope of $\sqrt{f}$ produces the rapid climb across $0 - 5\ \text{GHz}$.
   * **High-Frequency LC Regime** ($f \gg 2.87\ \text{GHz}$, first-order Taylor expansion):
 
-    ```math
-    \alpha(\omega) \approx \frac{R'}{2 Z_0} + \frac{G' Z_0}{2} = \frac{R'}{2 Z_0} + \frac{1}{2}\omega\sqrt{L'C'}\tan\delta
-    ```
+
+$$
+\alpha(\omega) \approx \frac{R'}{2 Z_0} + \frac{G' Z_0}{2} = \frac{R'}{2 Z_0} + \frac{1}{2}\omega\sqrt{L'C'}\tan\delta
+$$
+
 
 * **Quantitative Agreement**: Model C's conductor-loss plateau $\frac{R'}{2 Z_0} = \frac{6000}{2 \times 50} = 60\ \text{Np/m} \approx 0.52\ \text{dB/mm}$ matches the $10\ \text{GHz}$ level in Figure 2; the gradual upward slope over $10 - 40\ \text{GHz}$ is driven by linear dielectric loss ($G' \propto \omega$).
 
@@ -71,13 +77,17 @@ The codebase separates the reusable physics engine from the experiment notebook:
 
 * **General Closed-Form Equations**: For a uniform line of length $l$, characteristic impedance $Z_c(\omega)$, and propagation constant $\gamma(\omega)$ terminated in $Z_0 = 50\ \Omega$ ports (Port 2 matched, $V_2^+ = 0$), let the single-interface reflection coefficient be $\Gamma_0 = \frac{Z_c - Z_0}{Z_c + Z_0}$. The input impedance and voltage-wave $S$-parameters hold across all frequencies regardless of matching:
 
-  ```math
-  Z_{\text{in}}(\omega) = Z_c \frac{Z_0 + Z_c \tanh(\gamma l)}{Z_c + Z_0 \tanh(\gamma l)}
-  ```
 
-  ```math
-  S_{11}(\omega) = \left.\frac{V_1^-}{V_1^+}\right\vert_{V_2^+=0} = \frac{\Gamma_0\left(1 - e^{-2\gamma l}\right)}{1 - \Gamma_0^2 e^{-2\gamma l}}, \qquad S_{21}(\omega) = \left.\frac{V_2^-}{V_1^+}\right\vert_{V_2^+=0} = \frac{\left(1 - \Gamma_0^2\right)e^{-\gamma l}}{1 - \Gamma_0^2 e^{-2\gamma l}}
-  ```
+$$
+Z_{\text{in}}(\omega) = Z_c \frac{Z_0 + Z_c \tanh(\gamma l)}{Z_c + Z_0 \tanh(\gamma l)}
+$$
+
+
+
+$$
+S_{11}(\omega) = \left.\frac{V_1^-}{V_1^+}\right\vert_{V_2^+=0} = \frac{\Gamma_0\left(1 - e^{-2\gamma l}\right)}{1 - \Gamma_0^2 e^{-2\gamma l}}, \qquad S_{21}(\omega) = \left.\frac{V_2^-}{V_1^+}\right\vert_{V_2^+=0} = \frac{\left(1 - \Gamma_0^2\right)e^{-\gamma l}}{1 - \Gamma_0^2 e^{-2\gamma l}}
+$$
+
 
   When the load equals $Z_c(\omega)$ (e.g., at high frequency where $Z_c \to Z_0$ and $\Gamma_0 \to 0$), these simplify cleanly to $Z_{\text{in}} \to Z_c$, $S_{11} \to 0$, and $S_{21} \to e^{-\gamma l}$.
 
@@ -85,9 +95,11 @@ The codebase separates the reusable physics engine from the experiment notebook:
   * Distinguish infinite-line $Z_c$ ($\to \infty$ at DC) from the finite $5\ \text{mm}$ input impedance $Z_{\text{in}}$. At $0\ \text{Hz}$ ($l \ll \lambda$, $\tanh(\gamma l) \approx \gamma l$), shunt capacitance is open and series inductance is shorted, reducing the $5\ \text{mm}$ copper trace to a lumped series resistor $R_{\text{line}} = R' \cdot l = 6.0 \times 5 = 30\ \Omega$.
   * In series with the $50\ \Omega$ termination, $Z_{\text{in}}(0) = 30 + 50 = 80\ \Omega$. Using $S_{11} = \frac{Z_{\text{in}} - Z_0}{Z_{\text{in}} + Z_0}$ and $`|S|_{\text{dB}} = 20\log_{10}|S|`$ (or expanding the general equations as $f \to 0$):
 
-    ```math
-    S_{11}(0) = \frac{80 - 50}{80 + 50} = \frac{30}{130} \approx -12.74\ \text{dB}, \qquad S_{21}(0) = \frac{2 Z_0}{2 Z_0 + R_{\text{line}}} = \frac{100}{130} \approx -2.28\ \text{dB}
-    ```
+
+$$
+S_{11}(0) = \frac{80 - 50}{80 + 50} = \frac{30}{130} \approx -12.74\ \text{dB}, \qquad S_{21}(0) = \frac{2 Z_0}{2 Z_0 + R_{\text{line}}} = \frac{100}{130} \approx -2.28\ \text{dB}
+$$
+
 
   * Above $10\ \text{GHz}$, the matched $50\ \Omega$ load behaves as an infinite continuation of a $50\ \Omega$ line ($Z_c \approx Z_0$), so $Z_{\text{in}} \to 50\ \Omega$ (not lumped $50 + 50 = 100\ \Omega$).
 
@@ -101,9 +113,11 @@ The codebase separates the reusable physics engine from the experiment notebook:
   * The entrance reflection ($50\ \Omega \to$ high-Z RDL, $0^\circ$ phase shift) and exit reflection (high-Z RDL $\to 50\ \Omega$, $180^\circ$ phase inversion) are two distinct reflected waves represented by the $1 - e^{-2\gamma l}$ factor in $S_{11}(\omega)$.
   * With phase velocity $v_p = \frac{\omega}{\beta} \approx \frac{1}{\sqrt{L'C'}} \approx 150\ \text{mm/ns}$, half-wavelength resonance occurs at:
 
-    ```math
-    f_n = n \cdot \frac{v_p}{2 l} = n \cdot \frac{150}{2 \times 5} = 15n\ \text{GHz} \quad (n = 1, 2, \dots)
-    ```
+
+$$
+f_n = n \cdot \frac{v_p}{2 l} = n \cdot \frac{150}{2 \times 5} = 15n\ \text{GHz} \quad (n = 1, 2, \dots)
+$$
+
 
     At these frequencies, the round-trip phase is $360^\circ$ ($e^{-j2\beta l} = 1$), so the $180^\circ$ exit inversion causes destructive interference between the two reflections, carving deep notches in $S_{11}$ while $S_{21}$ exhibits no dip (only a slight transmission peak).
 
