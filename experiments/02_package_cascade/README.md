@@ -115,4 +115,6 @@ The bare RDL is near a reflection minimum. Experiment B reflects **155.2 times**
 
 From bare to B, reflection rises by 1.646 percentage points and dissipation falls by 0.506 points. Transmission therefore falls by about 1.14 points. The RDL parameters are unchanged, but the wave pattern inside it changes the power dissipated.
 
-**Design implication.** Check both magnitude and phase when selecting a bump inductance. The 50 pH compensation point depends on the 10 fF pads and 50 Ω reference. This model assumes an ideal return path and omits skin effect, proximity effect and coupling to neighboring lines.
+### 4.4 Design implications and model limitations
+
+Check both magnitude and phase when selecting a bump inductance. The 50 pH compensation point depends on the 10 fF pads and 50 Ω reference. This model assumes an ideal return path and omits skin effect, proximity effect and coupling to neighboring lines.
