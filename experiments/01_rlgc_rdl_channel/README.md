@@ -31,7 +31,7 @@ $$
 
 <img src="./results/rlgc_rdl_comparison.png" alt="RLGC and S-Parameter Comparison" width="100%">
 
-*Figure 1–3: Comparison of characteristic impedance $\vert{}Z_c(f)\vert{}$, attenuation constant $\alpha(f)$, and $50\ \Omega$-referenced $S_{21}/S_{11}$ for a $5\ \text{mm}$ trace across Model A (blue), Model B (orange), and Model C (green).*
+Figure 1–3: Comparison of characteristic impedance $\vert{}Z_c(f)\vert{}$, attenuation constant $\alpha(f)$, and $50\ \Omega$-referenced $S_{21}/S_{11}$ for a $5\ \text{mm}$ trace across Model A (blue), Model B (orange), and Model C (green).
 
 | Model | Key Parameters ($R',\ \tan\delta$) | $f_{\text{cross}}$ | $0\ \text{GHz}\ S_{21} / S_{11}$ | $10\ \text{GHz}\ S_{21}$ | Key Electrical Behavior |
 | ----- | ----- | ----- | ----- | ----- | ----- |
