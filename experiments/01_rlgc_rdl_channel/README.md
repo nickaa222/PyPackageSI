@@ -62,7 +62,7 @@ $$
 $$
 
 
-    The infinite initial slope of $\sqrt{f}$ produces the rapid climb across $0 - 5\ \text{GHz}$.
+The infinite initial slope of $\sqrt{f}$ produces the rapid climb across $0 - 5\ \text{GHz}$.
   * **High-Frequency LC Regime** ($f \gg 2.87\ \text{GHz}$, first-order Taylor expansion):
 
 
@@ -119,7 +119,7 @@ f_n = n \cdot \frac{v_p}{2 l} = n \cdot \frac{150}{2 \times 5} = 15n\ \text{GHz}
 $$
 
 
-    At these frequencies, the round-trip phase is $360^\circ$ ($e^{-j2\beta l} = 1$), so the $180^\circ$ exit inversion causes destructive interference between the two reflections, carving deep notches in $S_{11}$ while $S_{21}$ exhibits no dip (only a slight transmission peak).
+At these frequencies, the round-trip phase is $360^\circ$ ($e^{-j2\beta l} = 1$), so the $180^\circ$ exit inversion causes destructive interference between the two reflections, carving deep notches in $S_{11}$ while $S_{21}$ exhibits no dip (only a slight transmission peak).
 
 ### 4.4 Model Limitations & Next Module
 
