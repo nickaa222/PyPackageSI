@@ -104,13 +104,13 @@ $$
   * Above $10\ \text{GHz}$, the matched $50\ \Omega$ load behaves as an infinite continuation of a $50\ \Omega$ line ($Z_c \approx Z_0$), so $Z_{\text{in}} \to 50\ \Omega$ (not lumped $50 + 50 = 100\ \Omega$).
 
 * **Phenomenon 2: Why $S_{21}$ Drops Gently Across $0 - 10\ \text{GHz}$ Despite Surging $\alpha$**
-  * Because $S$-parameters are **voltage-wave** ratios while power scales with voltage squared ($P = \frac{\vert{}V\vert{}^2}{2 Z_0} \propto \vert{}V\vert{}^2$), energy conservation takes the squared form $\vert{}S_{11}\vert{}^2 + \vert{}S_{21}\vert{}^2 + P_{\text{loss}} = 1$ (which also explains why dB uses $20\log_{10}\vert{}S\vert{} = 10\log_{10}\vert{}S\vert{}^2$):
-    * **At $0\ \text{Hz}$**: Reflected power $\vert{}S_{11}\vert{}^2 = 5.3\%$, DC ohmic heat $P_{\text{loss}} = 35.5\%$, transmitted power $\vert{}S_{21}\vert{}^2 = 59.2\%$ ($-2.28\ \text{dB}$).
-    * **At $10\ \text{GHz}$**: Impedance convergence drops reflection to $< 0.3\%$, while traveling-wave dissipation (conductor + dielectric) rises to $45.0\%$, yielding $54.7\%$ transmission ($-2.62\ \text{dB}$, matching $-\alpha l \approx -2.60\ \text{dB}$).
-  * The $\sim 5\%$ reduction in reflection partially offsets the $\sim 9.5\%$ increase in thermal loss, leaving a smooth $0.34\ \text{dB}$ drop in $S_{21}$.
+  * At a matched output, the incident power fractions satisfy $|S_{11}|^2+|S_{21}|^2+P_{\mathrm{diss}}/P_{\mathrm{in}}=1$. The dB conversion follows from $20\log_{10}|S|=10\log_{10}|S|^2$.
+    * **DC limit** — 5.33% reflected, 59.17% transmitted and 35.50% dissipated.
+    * **10 GHz** — 0.84% reflected, 54.73% transmitted and 44.44% dissipated. Values are rounded independently.
+  * Reflection falls by 4.49 percentage points while dissipation rises by 8.93 points. The difference accounts for the 0.34 dB drop in transmission.
 
 * **Phenomenon 3: Deep $S_{11}$ Notches at $15\ \text{GHz}$ and $30\ \text{GHz}$ Without $S_{21}$ Dips**
-  * The entrance reflection ($50\ \Omega \to$ high-Z RDL, $0^\circ$ phase shift) and exit reflection (high-Z RDL $\to 50\ \Omega$, $180^\circ$ phase inversion) are two distinct reflected waves represented by the $1 - e^{-2\gamma l}$ factor in $S_{11}(\omega)$.
+  * The two interface reflection coefficients have opposite signs for the same external reference impedance. Their individual phases depend on the complex line impedance. The factor $1-e^{-2\gamma l}$ includes the phase and attenuation of the round trip.
   * With phase velocity $v_p = \frac{\omega}{\beta} \approx \frac{1}{\sqrt{L'C'}} \approx 150\ \text{mm/ns}$, half-wavelength resonance occurs at:
 
 
@@ -119,7 +119,7 @@ f_n = n \cdot \frac{v_p}{2 l} = n \cdot \frac{150}{2 \times 5} = 15n\ \text{GHz}
 $$
 
 
-At these frequencies, the round-trip phase is $360^\circ$ ($e^{-j2\beta l} = 1$), so the $180^\circ$ exit inversion causes destructive interference between the two reflections, carving deep notches in $S_{11}$ while $S_{21}$ exhibits no dip (only a slight transmission peak).
+Near these frequencies the round-trip phase is approximately $360^\circ n$. The two reflections partially cancel. Line attenuation leaves a finite residual, so the reflection minima need not coincide with transmission peaks.
 
 ### Model Limitations & Next Module
 
