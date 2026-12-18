@@ -41,7 +41,7 @@ $$
 
 ## 4. Discussion
 
-### 4.1 Figure 1: Why Does $\vert{}Z_c(f)\vert{}$ Spike at Low Frequency and Decay Rapidly?
+### Figure 1: Why Does $\vert{}Z_c(f)\vert{}$ Spike at Low Frequency and Decay Rapidly?
 
 * **Physical Meaning**: $Z_c(\omega)$ is the input impedance looking into an infinitely long uniform ladder network (the differential length $\Delta z$ cancels out, leaving pure $\Omega$ independent of trace length).
 * **Origin of High Resistance**: By $R' = \frac{\rho}{A} = \frac{\rho}{w \cdot t}$, a micron-scale RDL ($2 \times 1\ \mu\text{m}$) has a cross-sectional area orders of magnitude smaller than an organic substrate trace, making Model C's $R'$ $30\times$ higher than Model B's.
@@ -50,7 +50,7 @@ $$
   * **High-Frequency LC Regime** ($f \gg f_{\text{cross}},\ \omega L' \gg R'$): $Z_c \approx Z_0 = \sqrt{\frac{L'}{C'}} = 50\ \Omega$ (broadband port-matching baseline).
 * **Model B vs. Model C**: Model B crosses over at just $0.10\ \text{GHz}$ and settles immediately to $50\ \Omega$, whereas Model C's $f_{\text{cross}} = 2.87\ \text{GHz}$ causes severe deviation from $50\ \Omega$ across $0 - 5\ \text{GHz}$.
 
-### 4.2 Figure 2: Why Does $\alpha(f)$ Show a Steep-Then-Flat Two-Stage Profile?
+### Figure 2: Why Does $\alpha(f)$ Show a Steep-Then-Flat Two-Stage Profile?
 
 * Model A has no dissipative elements ($\alpha = 0$), and Model B operates almost entirely in the high-frequency LC regime with a gentle linear slope.
 * For Model C, two asymptotic approximations of $\gamma = \sqrt{(R' + j\omega L')(G' + j\omega C')}$ (with $G' = \omega C'\tan\delta \ll \omega C'$) explain the curve quantitatively:
@@ -73,7 +73,7 @@ $$
 
 * **Quantitative Agreement**: Model C's conductor-loss plateau $\frac{R'}{2 Z_0} = \frac{6000}{2 \times 50} = 60\ \text{Np/m} \approx 0.52\ \text{dB/mm}$ matches the $10\ \text{GHz}$ level in Figure 2; the gradual upward slope over $10 - 40\ \text{GHz}$ is driven by linear dielectric loss ($G' \propto \omega$).
 
-### 4.3 Figure 3: Three Core $S_{21}$ / $S_{11}$ Phenomena
+### Figure 3: Three Core $S_{21}$ / $S_{11}$ Phenomena
 
 * **General Closed-Form Equations**: For a uniform line of length $l$, characteristic impedance $Z_c(\omega)$, and propagation constant $\gamma(\omega)$ terminated in $Z_0 = 50\ \Omega$ ports (Port 2 matched, $V_2^+ = 0$), let the single-interface reflection coefficient be $\Gamma_0 = \frac{Z_c - Z_0}{Z_c + Z_0}$. The input impedance and voltage-wave $S$-parameters hold across all frequencies regardless of matching:
 
@@ -121,7 +121,7 @@ $$
 
 At these frequencies, the round-trip phase is $360^\circ$ ($e^{-j2\beta l} = 1$), so the $180^\circ$ exit inversion causes destructive interference between the two reflections, carving deep notches in $S_{11}$ while $S_{21}$ exhibits no dip (only a slight transmission peak).
 
-### 4.4 Model Limitations & Next Module
+### Model Limitations & Next Module
 
 * **Skin Effect Omission**: High-frequency eddy-current skin effect ($R'(\omega) = R_{\text{dc}} + k_s\sqrt{f}$) is not yet included and will be added in high-frequency refinement.
 * **Next Step (Module 02 — 2.5D Package Cascade)**: Introduce micro-bump series inductance and pad shunt capacitance to cascade a realistic 2.5D package channel, along with ABCD matrix cascading and passivity/reciprocity verification.

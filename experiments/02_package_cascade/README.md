@@ -1,10 +1,10 @@
 # Module 02 — How Micro-Bump Inductance Affects a 2.5D RDL Channel
 
-## Introduction
+## 1. Introduction
 
 In Module 01, we characterized the S-parameter response of a bare 5 mm redistribution layer (RDL). In practical advanced packaging, however, signals must also traverse pad–bump–pad micro-bump transitions at both the transmitter and receiver ends. This module demonstrates how to model multi-section interconnects via ABCD matrix cascading and investigates a key question: can a micro-bump transition preserve transmission magnitude while adding delay? We compare the bare 5 mm RDL with the same line terminated at both ends by symmetric pad–bump–pad transitions. Experiment A uses 50 pH per bump. Experiment B doubles the inductance to 100 pH while keeping both pad capacitances fixed.
 
-## Implementation
+## 2. Implementation
 
 All simulations reuse the Model C high-R RDL parameters from Module 01 (`src/channel.py`) together with the ABCD cascade and S-parameter verification engine (`src/package.py`).
 
@@ -29,7 +29,7 @@ $$
 
 For each response we inspect both the absolute S-parameter magnitudes and the complex package-to-bare ratio (reporting 20 times the base-10 logarithm of its magnitude and unwrapping its phase across frequency).
 
-## Results
+## 3. Results
 
 ### Absolute Magnitude Comparison (Bare RDL vs. 50 pH vs. 100 pH)
 
@@ -55,7 +55,7 @@ For each response we inspect both the absolute S-parameter magnitudes and the co
 
 Across all three models and 800 frequencies, the largest reciprocity error $|S_{12} - S_{21}|$ was below $10^{-15}$. The largest singular value of the scattering matrix stayed below 1, consistent with passivity on this grid.
 
-## Discussion
+## 4. Discussion
 
 For a single transition with its output matched, let $C_\Sigma = C_d + C_i$. Neglecting bump resistance, the first-order reflection is
 
