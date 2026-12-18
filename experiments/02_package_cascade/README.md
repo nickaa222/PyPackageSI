@@ -33,13 +33,13 @@ For each response we inspect both the absolute S-parameter magnitudes and the co
 
 ### Absolute Magnitude Comparison (Bare RDL vs. 50 pH vs. 100 pH)
 
-[../../results/module02_bump_magnitude.png]
+![Impact of micro-bump inductance on S11 and S21 magnitude](../../results/module02_bump_magnitude.png)
 
 
 
 ### Relative Magnitude & Unwrapped Phase Differences
 
-[../../results/module02_delta.png]
+![Magnitude and unwrapped phase differences relative to the bare RDL](../../results/module02_delta.png)
 
 
 
