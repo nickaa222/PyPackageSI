@@ -33,9 +33,13 @@ For each response we inspect both the absolute S-parameter magnitudes and the co
 
 ### Absolute Magnitude Comparison (Bare RDL vs. 50 pH vs. 100 pH)
 
+[../../results/module02_bump_magnitude.png]
+
 
 
 ### Relative Magnitude & Unwrapped Phase Differences
+
+[../../results/module02_delta.png]
 
 
 
