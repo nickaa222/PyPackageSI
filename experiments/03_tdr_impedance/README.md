@@ -1,7 +1,5 @@
 # Module 03 — Locating package reflections with TDR
 
-[中文版](README.zh-CN.md)
-
 ## 1. Introduction
 
 Can reflections at Port 1 locate the two transitions on a 5 mm redistribution layer (RDL)? We first check time-domain reflectometry (TDR) against a component at a known position, then test how line loss, rise time and bandwidth affect peak height and location.
