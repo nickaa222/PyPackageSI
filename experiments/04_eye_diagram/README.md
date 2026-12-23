@@ -10,7 +10,7 @@ The [notebook](04_eye_diagram.ipynb) maps a repeating 511-bit PRBS9 sequence to 
 
 $$
 V_{\mathrm{inc}}(f)=V_s(f)/2,\qquad
-v_{\mathrm{RX}}(t)=\mathrm{IFFT}\left\lbraceS_{21}(f)V_{\mathrm{inc}}(f)\right\rbrace.
+v_{\mathrm{RX}}(t)=\mathrm{IFFT}\left\lbrace S_{21}(f)V_{\mathrm{inc}}(f)\right\rbrace.
 $$
 
 **Constructing the eye.** We remove one common delay per waveform using the median threshold-crossing offset, then overlay 2 UI windows spaced 1 UI apart. Individual edges retain their pattern-dependent timing.
