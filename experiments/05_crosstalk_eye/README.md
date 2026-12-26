@@ -24,21 +24,15 @@ All simulations are powered by the reusable 4-port coupled-line engine in [`src/
 
 1. **Even/Odd Modal Decomposition (`CoupledLineParams`):** Parameterizes a symmetric coupled pair by its per-unit-length $R_{\mathrm{dc}}$, $R_{\mathrm{skin}}$, $L'$, $C'$, $\tan\delta$, and inductive/capacitive coupling coefficients $(k_L, k_C)$. Each eigenmode $`m \in \{e, o\}`$ is modeled as an independent lossy transmission line with:
 
-   ```math
-   \begin{aligned}
-   L'_e &= L'(1+k_L), \quad C'_e = C'(1-k_C), \\
-   L'_o &= L'(1-k_L), \quad C'_o = C'(1+k_C).
-   \end{aligned}
-   ```
+   $`\displaystyle L'_e = L'(1+k_L), \quad C'_e = C'(1-k_C),`$
+
+   $`\displaystyle L'_o = L'(1-k_L), \quad C'_o = C'(1+k_C).`$
 
 2. **4-Port $S$-Parameter Reconstruction (`coupled_line_s4p`):** Solves the 2-port ABCD matrix and scattering parameters $(S_{11m}, S_{21m})$ for each mode across 0–40 GHz, then reconstructs the full symmetric $4 \times 4$ scattering matrix:
 
-   ```math
-   \begin{aligned}
-   S_{11} &= \frac{S_{11e}+S_{11o}}{2}, \quad S_{21} = \frac{S_{21e}+S_{21o}}{2}, \\
-   S_{31} &= \frac{S_{11e}-S_{11o}}{2}, \quad S_{41} = \frac{S_{21e}-S_{21o}}{2},
-   \end{aligned}
-   ```
+   $`\displaystyle S_{11} = \frac{S_{11e}+S_{11o}}{2}, \quad S_{21} = \frac{S_{21e}+S_{21o}}{2},`$
+
+   $`\displaystyle S_{31} = \frac{S_{11e}-S_{11o}}{2}, \quad S_{41} = \frac{S_{21e}-S_{21o}}{2},`$
 
    with automated **reciprocity** ($`\|\mathbf{S} - \mathbf{S}^T\|_\infty`$) and **passivity** ($`\sigma_{\max}(\mathbf{S}) \le 1`$) verification.
 3. **Multi-Port Time-Domain Solver (`simulate_4port_time_domain`):** Computes $\mathbf{b}(f) = \mathbf{S}(f)\mathbf{a}(f)$ via Hermitian-symmetric FFT/IFFT so arbitrary simultaneous excitations (Quiet, Even, Odd, Random Co-Directional, Random Counter-Directional) run with exact frequency-dependent dispersion and loss.
@@ -241,10 +235,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 1. **Why do both high-R channels settle at the same Port 2 voltage?**
    Once the step settles, the mutual inductance and capacitance no longer induce voltage or current on the quiet line. Both channels have the same DC series resistance, $`R_{DC}=6\,\Omega/\mathrm{mm}\times5\,\mathrm{mm}=30\,\Omega`$. With a 1 V **incident wave** and equal port impedances, the final voltage is
 
-   ```math
-   V_2(\infty)=V_{\mathrm{inc}}\frac{2Z_0}{2Z_0+R_{DC}}
-   =1\,\mathrm{V}\times\frac{100}{130}\approx0.769\,\mathrm{V}.
-   ```
+   $`\displaystyle V_2(\infty)=V_{\mathrm{inc}}\frac{2Z_0}{2Z_0+R_{DC}}=1\,\mathrm{V}\times\frac{100}{130}\approx0.769\,\mathrm{V}.`$
 
    The coupling balance changes the transition, while the shared DC path sets the final level.
 
@@ -271,18 +262,13 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 5. **Why does high-R stripline produce FEXT even when $k_L=k_C$?**
    At Port 4, the even and odd contributions have opposite signs. They cancel only when the two transmitted waveforms match in amplitude and timing. For modal transmission coefficients $T_e$ and $T_o$,
 
-   ```math
-   \begin{aligned}
-   S_{21}=\frac{T_e+T_o}{2}, \\
-   S_{41}=\frac{T_e-T_o}{2}.
-   \end{aligned}
-   ```
+   $`\displaystyle S_{21}=\frac{T_e+T_o}{2},`$
+
+   $`\displaystyle S_{41}=\frac{T_e-T_o}{2}.`$
 
    Balanced coupling gives $`L'_e C'_e=L'_o C'_o`$, so the lossless modal velocities match. To isolate the effect of series resistance, temporarily neglect dielectric conductance. For either mode $m$,
 
-   ```math
-   \gamma_m^2=-\omega^2 L'_m C'_m+j\omega R'C'_m.
-   ```
+   $`\displaystyle \gamma_m^2=-\omega^2 L'_m C'_m+j\omega R'C'_m.`$
 
    The first term remains balanced. The second differs because the odd mode has larger capacitance, $`C'_o>C'_e`$, even though both modes share the same $R'$. Their attenuation and phase therefore diverge. In this model, the odd mode attenuates more strongly: its lower impedance means that the same wave voltage drives more current through the same copper resistance. The resulting mismatch leaves a measurable voltage at Port 4.
 
@@ -312,9 +298,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 3. **In the strong-coupling ($k = 0.25$) high-R stripline, why does Even Mode open wider than Quiet while Odd Mode shrinks below it?**
    Even though $k_L = k_C$ keeps the lossless modal velocities matched ($`L'_e C'_e = L'_o C'_o`$), coupling pushes the modal characteristic impedances in opposite directions:
 
-   ```math
-   Z_{ce} = \sqrt{\frac{L'(1+k)}{C'(1-k)}} > Z_0 > Z_{co} = \sqrt{\frac{L'(1-k)}{C'(1+k)}}.
-   ```
+   $`\displaystyle Z_{ce} = \sqrt{\frac{L'(1+k)}{C'(1-k)}} > Z_0 > Z_{co} = \sqrt{\frac{L'(1-k)}{C'(1+k)}}.`$
 
    For the same wave voltage $V$, the current carried by each mode is inversely proportional to its impedance ($I \approx V / Z_{cm}$), so the **even mode carries less current** and the **odd mode carries more current** ($I_e < I_o$). Because both modes travel through the same high conductor resistance $R'$, the resistive voltage drop per unit length ($\Delta V / \Delta x \approx I R'$) is smallest in **Even Mode** and largest in **Odd Mode**. The single-line `Quiet` case is an equal superposition of both modes ($\frac{1}{2}\text{Even} + \frac{1}{2}\text{Odd}$), so its loss sits right in the middle—giving `Even > Quiet > Odd` in received eye height.
 
