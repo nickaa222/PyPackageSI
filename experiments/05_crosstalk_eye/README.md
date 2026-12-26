@@ -7,7 +7,7 @@ As chiplet-to-chiplet and HBM interconnects scale to denser wiring pitches and h
 This module builds a progressive, physics-first investigation of coupled-line crosstalk in two parts:
 
 - **Part I — Low-Resistance Organic Package Substrate (5 cm, Exp 0–5):** Establishes fundamental coupled-line physics (NEXT plateau vs. FEXT spike, frequency-domain $S$-parameters, Even/Odd modal skew, 32 Gbps Microstrip eye collapse, Stripline co-directional recovery, and counter-directional NEXT near-far limits).
-- **Part II — High-Resistance RDL (5 mm, Exp 6–7):** Extends the 5 mm high-R RDL channel from Modules 01–04 ($R' = 6\,\Omega/\mathrm{mm}$) to coupled pairs, showing how series resistance breaks stripline FEXT cancellation and quantifying 32 Gbps eye-height and eye-width penalties up to a strong-coupling stress test ($k = 0.25$).
+- **Part II — High-Resistance RDL (5 mm, Exp 6–7):** Extends the 5 mm high-R RDL channel from Modules 01–04 ($`R' = 6\,\Omega/\mathrm{mm}`$) to coupled pairs, showing how series resistance breaks stripline FEXT cancellation and quantifying 32 Gbps eye-height and eye-width penalties up to a strong-coupling stress test ($k = 0.25$).
 
 **4-Port Convention**
 
@@ -22,17 +22,27 @@ This module builds a progressive, physics-first investigation of coupled-line cr
 
 All simulations are powered by the reusable 4-port coupled-line engine in [`src/crosstalk.py`](../../src/crosstalk.py):
 
-1. **Even/Odd Modal Decomposition (`CoupledLineParams`):** Parameterizes a symmetric coupled pair by its per-unit-length $R_{\mathrm{dc}}$, $R_{\mathrm{skin}}$, $L'$, $C'$, $\tan\delta$, and inductive/capacitive coupling coefficients $(k_L, k_C)$. Each eigenmode $m \in \{e, o\}$ is modeled as an independent lossy transmission line with:
-   $$
-   L'_e = L'(1+k_L), \quad C'_e = C'(1-k_C), \qquad L'_o = L'(1-k_L), \quad C'_o = C'(1+k_C).
-   $$
+1. **Even/Odd Modal Decomposition (`CoupledLineParams`):** Parameterizes a symmetric coupled pair by its per-unit-length $R_{\mathrm{dc}}$, $R_{\mathrm{skin}}$, $L'$, $C'$, $\tan\delta$, and inductive/capacitive coupling coefficients $(k_L, k_C)$. Each eigenmode $`m \in \{e, o\}`$ is modeled as an independent lossy transmission line with:
+
+   ```math
+   \begin{aligned}
+   L'_e &= L'(1+k_L), \quad C'_e = C'(1-k_C), \\
+   L'_o &= L'(1-k_L), \quad C'_o = C'(1+k_C).
+   \end{aligned}
+   ```
+
 2. **4-Port $S$-Parameter Reconstruction (`coupled_line_s4p`):** Solves the 2-port ABCD matrix and scattering parameters $(S_{11m}, S_{21m})$ for each mode across 0–40 GHz, then reconstructs the full symmetric $4 \times 4$ scattering matrix:
-   $$
-   S_{11} = \frac{S_{11e}+S_{11o}}{2}, \quad S_{21} = \frac{S_{21e}+S_{21o}}{2}, \quad S_{31} = \frac{S_{11e}-S_{11o}}{2}, \quad S_{41} = \frac{S_{21e}-S_{21o}}{2},
-   $$
-   with automated **reciprocity** ($\|\mathbf{S} - \mathbf{S}^T\|_\infty$) and **passivity** ($\sigma_{\max}(\mathbf{S}) \le 1$) verification.
+
+   ```math
+   \begin{aligned}
+   S_{11} &= \frac{S_{11e}+S_{11o}}{2}, \quad S_{21} = \frac{S_{21e}+S_{21o}}{2}, \\
+   S_{31} &= \frac{S_{11e}-S_{11o}}{2}, \quad S_{41} = \frac{S_{21e}-S_{21o}}{2},
+   \end{aligned}
+   ```
+
+   with automated **reciprocity** ($`\|\mathbf{S} - \mathbf{S}^T\|_\infty`$) and **passivity** ($`\sigma_{\max}(\mathbf{S}) \le 1`$) verification.
 3. **Multi-Port Time-Domain Solver (`simulate_4port_time_domain`):** Computes $\mathbf{b}(f) = \mathbf{S}(f)\mathbf{a}(f)$ via Hermitian-symmetric FFT/IFFT so arbitrary simultaneous excitations (Quiet, Even, Odd, Random Co-Directional, Random Counter-Directional) run with exact frequency-dependent dispersion and loss.
-4. **Eye margin extraction.** In Part I, `measure_eye_metrics` selects the sampling phase separately for each case. With 32 samples per UI at 32 Gbps, each time step spans about 0.98 ps. At each time step, the algorithm groups samples by their position above or below the threshold. The eye width is the contiguous interval around the selected phase where the voltage gap exceeds 2% of the waveform swing. The reported jitter estimate is $1\,\mathrm{UI}-\mathrm{EW}$, so its resolution and value depend on the sampling grid and opening criterion. In Exp 7, the receiver keeps each channel's `Quiet` sampling phase and sets the threshold to half the DC output for a 1 V incident step, $V_{\mathrm{th}}=0.5\,\mathrm{Re}[S_{21}(0)]\,\mathrm{V}$. The penalty is the Quiet value minus the value with the neighbor active. A positive penalty means less opening.
+4. **Eye margin extraction.** In Part I, `measure_eye_metrics` selects the sampling phase separately for each case. With 32 samples per UI at 32 Gbps, each time step spans about 0.98 ps. At each time step, the algorithm groups samples by their position above or below the threshold. The eye width is the contiguous interval around the selected phase where the voltage gap exceeds 2% of the waveform swing. The reported jitter estimate is $`1\,\mathrm{UI}-\mathrm{EW}`$, so its resolution and value depend on the sampling grid and opening criterion. In Exp 7, the receiver keeps each channel's `Quiet` sampling phase and sets the threshold to half the DC output for a 1 V incident step, $`V_{\mathrm{th}}=0.5\,\mathrm{Re}[S_{21}(0)]\,\mathrm{V}`$. The penalty is the Quiet value minus the value with the neighbor active. A positive penalty means less opening.
 
 ### Reproducing All Figures & Metrics
 
@@ -117,7 +127,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 
 ![Exp 6: Crosstalk in High-Resistance 5 mm RDL](results/exp6_rdl_crosstalk.png)
 
-| RDL Model (5 mm, $L'=0.3333\,\mathrm{nH/mm}$, $C'=0.1333\,\mathrm{pF/mm}$, $\tan\delta=0.01$) | $k_L$ | $k_C$ | $S_{21}$ (16 GHz) | $S_{31}$ (16 GHz) | $S_{41}$ (16 GHz) | $V_{\mathrm{RX1}}$ DC | Peak NEXT | Peak FEXT |
+| RDL Model (5 mm, $`L'=0.3333\,\mathrm{nH/mm}`$, $`C'=0.1333\,\mathrm{pF/mm}`$, $\tan\delta=0.01$) | $k_L$ | $k_C$ | $S_{21}$ (16 GHz) | $S_{31}$ (16 GHz) | $S_{41}$ (16 GHz) | $V_{\mathrm{RX1}}$ DC | Peak NEXT | Peak FEXT |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `Stripline RDL (R = 0)` | 0.10 | 0.10 | −0.15 dB | −34.45 dB | −80.62 dB | 1.0000 V | +48.24 mV | −0.16 mV (≈ 0) |
 | `High-R Stripline RDL (6 Ω/mm)` | 0.10 | 0.10 | −2.75 dB | −30.95 dB | −33.54 dB | 0.7692 V | +38.20 mV | +11.46 mV |
@@ -136,7 +146,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 | `High-R Microstrip RDL (6 Ω/mm, 0.14 / 0.06)` | 727.8 mV / 31.13 ps | 703.0 mV (+24.8 mV) | 28.50 ps (+2.63 ps) | 652.3 mV (+75.5 mV) | 30.29 ps (+0.84 ps) |
 | `Strong-Coupling High-R SL (6 Ω/mm, k = 0.25)` | 706.9 mV / 31.03 ps | 643.6 mV (+63.4 mV) | 30.47 ps (+0.56 ps) | 501.1 mV (+205.8 mV) | 28.87 ps (+2.16 ps) |
 
-*Strong-Coupling High-R SL ($k=0.25$) modal extremes:* **Even Mode** `EH = 754.0 mV` (`+47.0 mV` wider than Quiet), `EW = 31.11 ps`; **Odd Mode** `EH = 642.4 mV` (`−64.5 mV` vs. Quiet), `EW = 30.74 ps`.
+*Strong-Coupling High-R SL* ($`k=0.25`$) *modal extremes:* **Even Mode** `EH = 754.0 mV` (`+47.0 mV` wider than Quiet), `EW = 31.11 ps`; **Odd Mode** `EH = 642.4 mV` (`−64.5 mV` vs. Quiet), `EW = 30.74 ps`.
 
 ## 4. Discussion
 
@@ -153,7 +163,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 ### 4.2 Exp 1: 0–40 GHz Frequency-Domain Crosstalk (5 cm Lossy Package Substrate)
 
 1. **Why does the plot focus on transmission, NEXT and FEXT?**
-   The two nominal modal impedances lie on opposite sides of the nominal $50\,\Omega$ reference. Their reflections partially cancel in $S_{11}=(S_{11e}+S_{11o})/2$. Across the 0–40 GHz sweep, the largest values of $20\log_{10}|S_{11}|$ are −28.46 dB for microstrip and −34.82 dB for stripline. In both cases, less than 0.15% of incident power returns to Port 1. The three plotted responses show how the signal reaches the other ports.
+   The two nominal modal impedances lie on opposite sides of the nominal $`50\,\Omega`$ reference. Their reflections partially cancel in $S_{11}=(S_{11e}+S_{11o})/2$. Across the 0–40 GHz sweep, the largest values of $20\log_{10}|S_{11}|$ are −28.46 dB for microstrip and −34.82 dB for stripline. In both cases, less than 0.15% of incident power returns to Port 1. The three plotted responses show how the signal reaches the other ports.
 
 2. **Why does Microstrip $|S_{21}|$ plunge into a deep null near `21 GHz` while FEXT $|S_{41}|$ peaks there?**
    In the 5 cm microstrip ($k_L = 0.14, k_C = 0.06$), the even mode ($T_{de} = 308.9\text{ ps}$) lags the odd mode ($T_{do} = 284.9\text{ ps}$) by $\Delta T_d = 24.0\text{ ps}$. At $f = \frac{1}{2\Delta T_d} \approx 20.83\text{ GHz}$, `24 ps` equals exactly half a sine-wave period ($180^\circ$ phase shift), so when the slow even mode arrives at a crest (`+1`), the fast odd mode has already swung to a trough (`-1`), i.e., $S_{21o} \approx -S_{21e}$. In $S_{21} = \frac{S_{21e} + S_{21o}}{2}$ they cancel destructively (creating the `<-25 dB` null), while in $S_{41} = \frac{S_{21e} - S_{21o}}{2}$ subtraction turns into constructive addition, transferring nearly all forward energy to the victim line. Because attenuation increases with frequency, the actual FEXT peak sits slightly below `20.83 GHz` (near `~19–20 GHz`, around `-2.5 dB`); above `21 GHz`, the phase gap continues toward $360^\circ$ and energy rotates back to Line 1.
@@ -163,7 +173,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 
 4. **Why is lossy Stripline FEXT around `-40 dB` instead of exact zero, and why is Microstrip FEXT ~38 dB higher at the `16 GHz` (32 Gbps Nyquist) benchmark?**
    In $S_{41} = \frac{S_{21e} - S_{21o}}{2}$, the two modes can be viewed as complex vectors:
-   - **Lossy Stripline (`-40.5 dB` at `16 GHz`)**: Equal coupling ($k_L=k_C$) gives equal lossless modal velocities. With the small losses in this substrate, the vectors remain nearly aligned. However, because the odd mode has lower impedance ($Z_{co} = 45.2\,\Omega < Z_{ce} = 55.3\,\Omega$), it carries slightly higher current ($I = V/Z$) and suffers slightly more $I^2 R$ conductor loss. The residual $|S_{41}|$ is about 1% of the incident wave amplitude.
+   - **Lossy Stripline (`-40.5 dB` at `16 GHz`)**: Equal coupling ($k_L=k_C$) gives equal lossless modal velocities. With the small losses in this substrate, the vectors remain nearly aligned. However, because the odd mode has lower impedance ($`Z_{co} = 45.2\,\Omega < Z_{ce} = 55.3\,\Omega`$), it carries slightly higher current ($I = V/Z$) and suffers slightly more $I^2 R$ conductor loss. The residual $|S_{41}|$ is about 1% of the incident wave amplitude.
    - **Lossy Microstrip (`-2.69 dB` at `16 GHz`, peaking near `-2.5 dB` at `~20 GHz`)**: Velocity skew rotates the two vectors apart toward $180^\circ$, turning vector subtraction into addition without needing any magnitude change—explaining why Microstrip FEXT is nearly `38 dB` worse than Stripline at the 32 Gbps Nyquist frequency (`16 GHz`).
 ### 4.3 Exp 2: Co-Directional Two-Line Time-Domain Waveforms
 
@@ -204,7 +214,7 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 
 2. **Why is Stripline `Odd Mode` Eye Height (`773.0 mV`) still `21.7 mV` lower than `Even Mode` (`794.7 mV`)?**
    Eye height is the voltage gap between the lowest high and the highest low at the sampling instant. Greater attenuation reduces that gap.
-   - Because $I = V / Z_{cm}$ ($Z_{cm}$ in the denominator), the lower-impedance **odd mode** ($Z_{co} = 45.2\,\Omega \Rightarrow I_o \approx 22.1\text{ mA}$) carries more current than the higher-impedance **even mode** ($Z_{ce} = 55.3\,\Omega \Rightarrow I_e \approx 18.1\text{ mA}$).
+   - Because $I = V / Z_{cm}$ ($Z_{cm}$ in the denominator), the lower-impedance **odd mode** ($`Z_{co} = 45.2\,\Omega \Rightarrow I_o \approx 22.1\text{ mA}`$) carries more current than the higher-impedance **even mode** ($`Z_{ce} = 55.3\,\Omega \Rightarrow I_e \approx 18.1\text{ mA}`$).
    - For weak loss, conductor attenuation scales as $\alpha_m\approx R'/(2Z_{cm})$. The lower odd-mode impedance increases attenuation, which helps explain its smaller eye height. The same modal imbalance also contributes to residual FEXT through $S_{41}=(S_{21e}-S_{21o})/2$. The eye-height difference depends on the full waveform, so it cannot be converted directly into $S_{41}$ at one frequency.
 
 3. **When does homogeneous Stripline fail to protect the eye diagram?**
@@ -229,17 +239,17 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 ### 4.7 Exp 6: How Series Resistance Affects Crosstalk in a 5 mm RDL Pair
 
 1. **Why do both high-R channels settle at the same Port 2 voltage?**
-   Once the step settles, the mutual inductance and capacitance no longer induce voltage or current on the quiet line. Both channels have the same DC series resistance, $R_{DC}=6\,\Omega/\mathrm{mm}\times5\,\mathrm{mm}=30\,\Omega$. With a 1 V **incident wave** and equal port impedances, the final voltage is
+   Once the step settles, the mutual inductance and capacitance no longer induce voltage or current on the quiet line. Both channels have the same DC series resistance, $`R_{DC}=6\,\Omega/\mathrm{mm}\times5\,\mathrm{mm}=30\,\Omega`$. With a 1 V **incident wave** and equal port impedances, the final voltage is
 
-   $$
+   ```math
    V_2(\infty)=V_{\mathrm{inc}}\frac{2Z_0}{2Z_0+R_{DC}}
    =1\,\mathrm{V}\times\frac{100}{130}\approx0.769\,\mathrm{V}.
-   $$
+   ```
 
    The coupling balance changes the transition, while the shared DC path sets the final level.
 
 2. **Why does microstrip have lower high-frequency transmission? Where does the power go?**
-   Conductor and dielectric losses reduce transmission in both channels. In the microstrip model, because $k_L > k_C$ breaks the $L'_e C'_e = L'_o C'_o$ speed balance, the even and odd modes travel at different velocities and build up a larger relative phase shift as frequency rises. As those two modal waves drift further out of phase, they add less effectively at Port 2 ($S_{21} = \frac{T_e + T_o}{2}$) and cancel less effectively at Port 4 ($S_{41} = \frac{T_e - T_o}{2}$). At 40 GHz, $S_{21}$ is about −3.50 dB for microstrip and −3.00 dB for stripline.
+   Conductor and dielectric losses reduce transmission in both channels. In the microstrip model, because $k_L > k_C$ breaks the $`L'_e C'_e = L'_o C'_o`$ speed balance, the even and odd modes travel at different velocities and build up a larger relative phase shift as frequency rises. As those two modal waves drift further out of phase, they add less effectively at Port 2 ($S_{21} = \frac{T_e + T_o}{2}$) and cancel less effectively at Port 4 ($S_{41} = \frac{T_e - T_o}{2}$). At 40 GHz, $S_{21}$ is about −3.50 dB for microstrip and −3.00 dB for stripline.
 
    The four-port power balance separates dissipation from redistribution. With only Port 1 excited, each port carries a fraction $|S_{i1}|^2$ of the incident power.
 
@@ -261,17 +271,20 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
 5. **Why does high-R stripline produce FEXT even when $k_L=k_C$?**
    At Port 4, the even and odd contributions have opposite signs. They cancel only when the two transmitted waveforms match in amplitude and timing. For modal transmission coefficients $T_e$ and $T_o$,
 
-   $$
-   S_{21}=\frac{T_e+T_o}{2},\qquad S_{41}=\frac{T_e-T_o}{2}.
-   $$
+   ```math
+   \begin{aligned}
+   S_{21}=\frac{T_e+T_o}{2}, \\
+   S_{41}=\frac{T_e-T_o}{2}.
+   \end{aligned}
+   ```
 
-   Balanced coupling gives $L'_e C'_e=L'_o C'_o$, so the lossless modal velocities match. To isolate the effect of series resistance, temporarily neglect dielectric conductance. For either mode $m$,
+   Balanced coupling gives $`L'_e C'_e=L'_o C'_o`$, so the lossless modal velocities match. To isolate the effect of series resistance, temporarily neglect dielectric conductance. For either mode $m$,
 
-   $$
+   ```math
    \gamma_m^2=-\omega^2 L'_m C'_m+j\omega R'C'_m.
-   $$
+   ```
 
-   The first term remains balanced. The second differs because the odd mode has larger capacitance, $C'_o>C'_e$, even though both modes share the same $R'$. Their attenuation and phase therefore diverge. In this model, the odd mode attenuates more strongly: its lower impedance means that the same wave voltage drives more current through the same copper resistance. The resulting mismatch leaves a measurable voltage at Port 4.
+   The first term remains balanced. The second differs because the odd mode has larger capacitance, $`C'_o>C'_e`$, even though both modes share the same $R'$. Their attenuation and phase therefore diverge. In this model, the odd mode attenuates more strongly: its lower impedance means that the same wave voltage drives more current through the same copper resistance. The resulting mismatch leaves a measurable voltage at Port 4.
 
 6. **Why is the stripline pulse positive while microstrip goes negative, then positive?**
    For this **rising edge**, the quiet line receives a positive even-mode contribution and a negative odd-mode contribution. Their instantaneous sum sets the FEXT polarity.
@@ -297,11 +310,11 @@ In Part I, the notebook uses two independently generated pseudorandom bit stream
    Eye height and eye width sample the waveform at two different moments in a bit period. On High-R Microstrip, the modal velocity mismatch ($k_L > k_C$) produces a sharp negative FEXT spike concentrated right on the fast 32 Gbps switching edge, pushing the threshold crossing left or right and creating substantial timing jitter that severely narrows the horizontal eye width. By the time the receiver samples half a UI later at the center of the bit, that brief edge spike has already passed, leaving both High-R Stripline and High-R Microstrip on nearly the same positive resistive-loss tail. Because both channels share the same conductor resistance and the same average coupling strength, their vertical eye-height penalties at the sampling center turn out almost identical.
 
 3. **In the strong-coupling ($k = 0.25$) high-R stripline, why does Even Mode open wider than Quiet while Odd Mode shrinks below it?**
-   Even though $k_L = k_C$ keeps the lossless modal velocities matched ($L'_e C'_e = L'_o C'_o$), coupling pushes the modal characteristic impedances in opposite directions:
+   Even though $k_L = k_C$ keeps the lossless modal velocities matched ($`L'_e C'_e = L'_o C'_o`$), coupling pushes the modal characteristic impedances in opposite directions:
 
-   $$
+   ```math
    Z_{ce} = \sqrt{\frac{L'(1+k)}{C'(1-k)}} > Z_0 > Z_{co} = \sqrt{\frac{L'(1-k)}{C'(1+k)}}.
-   $$
+   ```
 
    For the same wave voltage $V$, the current carried by each mode is inversely proportional to its impedance ($I \approx V / Z_{cm}$), so the **even mode carries less current** and the **odd mode carries more current** ($I_e < I_o$). Because both modes travel through the same high conductor resistance $R'$, the resistive voltage drop per unit length ($\Delta V / \Delta x \approx I R'$) is smallest in **Even Mode** and largest in **Odd Mode**. The single-line `Quiet` case is an equal superposition of both modes ($\frac{1}{2}\text{Even} + \frac{1}{2}\text{Odd}$), so its loss sits right in the middle—giving `Even > Quiet > Odd` in received eye height.
 
