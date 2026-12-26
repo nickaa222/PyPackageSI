@@ -1,0 +1,9 @@
+Channel,Mode,Eye Height (mV),Eye Width (UI),Eye Width (ps),Jitter pp (ps)
+"Microstrip (k_L=0.14, k_C=0.06)",Quiet (No Aggressor),477.7,0.625,19.53,11.72
+"Microstrip (k_L=0.14, k_C=0.06)",Even Mode (Co-Dir Same),796.1,0.969,30.27,0.98
+"Microstrip (k_L=0.14, k_C=0.06)",Odd Mode (Co-Dir Anti),783.5,0.969,30.27,0.98
+"Microstrip (k_L=0.14, k_C=0.06)",Random PRBS (Co-Dir),287.1,0.188,5.86,25.39
+Stripline (k_L=k_C=0.10),Quiet (No Aggressor),783.8,0.969,30.27,0.98
+Stripline (k_L=k_C=0.10),Even Mode (Co-Dir Same),794.7,0.969,30.27,0.98
+Stripline (k_L=k_C=0.10),Odd Mode (Co-Dir Anti),773.0,0.969,30.27,0.98
+Stripline (k_L=k_C=0.10),Random PRBS (Co-Dir),776.2,0.969,30.27,0.98
